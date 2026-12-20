@@ -141,6 +141,7 @@ function submitGroup() {
   btn.className = 'submit next';
   btn.textContent = last ? '查看本单元成绩' : '下一部分 →';
   btn.onclick = nextGroup;
+  btn.scrollIntoView({ block: 'nearest' });
 }
 
 function nextGroup() {
