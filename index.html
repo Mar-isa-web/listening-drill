@@ -78,7 +78,7 @@ function renderGroup() {
         if (oi === q.a) { cls += ' ok'; mark = '<span class="mark">✓</span>'; }
         else if (cur.ans[qi] === oi) { cls += ' bad'; mark = '<span class="mark">✗</span>'; }
       } else if (cur.ans[qi] === oi) { cls += ' sel'; }
-      t += '<button class="' + cls + '" onclick="pick(' + qi + ',' + oi + ')">' + mark + esc(opt);
+      t += '<button id="o-' + qi + '-' + oi + '" class="' + cls + '" onclick="pick(' + qi + ',' + oi + ')">' + mark + esc(opt);
       if (cur.graded && oi === q.a && q.cn) t += '<span class="cn">（' + esc(q.cn) + '）</span>';
       t += '</button>';
     });
@@ -97,7 +97,11 @@ function renderGroup() {
 function pick(qi, oi) {
   if (cur.graded) return;
   cur.ans[qi] = oi;
-  renderGroup();
+  DATA[cur.u].groups[cur.g].qs[qi].o.forEach(function (_, oi2) {
+    var el = document.getElementById('o-' + qi + '-' + oi2);
+    if (el) el.className = 'opt' + (oi2 === oi ? ' sel' : '');
+  });
+  updateHint();
 }
 
 function answeredCount() {
