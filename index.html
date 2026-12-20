@@ -68,8 +68,7 @@ function renderGroup() {
   var u = DATA[cur.u], g = u.groups[cur.g];
   var t = '<div class="topbar"><span class="gtag">' + u.short + ' · ' + esc(g.t) + '</span>'
     + '<button class="quit" onclick="quitUnit()">退出</button></div>'
-    + '<div class="muted" style="margin-top:6px">第 ' + (cur.g + 1) + ' / ' + u.groups.length + ' 部分</div>'
-    + '<div id="banner"></div>';
+    + '<div class="muted" style="margin-top:6px">第 ' + (cur.g + 1) + ' / ' + u.groups.length + ' 部分</div>';
   g.qs.forEach(function (q, qi) {
     t += '<div class="qn">' + q.n + '.</div>';
     q.o.forEach(function (opt, oi) {
@@ -87,10 +86,10 @@ function renderGroup() {
     t += '<button class="submit" id="btn" onclick="submitGroup()">提交</button>';
   } else {
     var last = cur.g === u.groups.length - 1;
-    t += '<button class="submit next" onclick="nextGroup()">' + (last ? '查看本单元成绩' : '下一部分 →') + '</button>';
+    t += '<div id="banner"></div><button class="submit next" onclick="nextGroup()">' + (last ? '查看本单元成绩' : '下一部分 →') + '</button>';
   }
   h(t);
-  window.scrollTo(0, 0);
+  if (!cur.graded) window.scrollTo(0, 0);
 }
 
 function pick(qi, oi) {
