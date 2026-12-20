@@ -116,11 +116,15 @@ function submitGroup() {
   g.qs.forEach(function (q, qi) { if (cur.ans[qi] === q.a) right++; });
   cur.graded = true;
   cur.unitRight += right;
+  // the clicked button had focus; losing it on rebuild makes Chrome jump to top
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  var y = window.scrollY;
   renderGroup();
   var banner = document.getElementById('banner');
   var cls = right === g.qs.length ? 'ok' : 'mid';
   var word = right === g.qs.length ? '全对！' : '';
   banner.innerHTML = '<div class="banner ' + cls + '">' + word + '本部分答对 ' + right + ' / ' + g.qs.length + '</div>';
+  window.scrollTo(0, y);
 }
 
 function nextGroup() {
