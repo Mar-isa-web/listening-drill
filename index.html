@@ -121,7 +121,6 @@ function submitGroup() {
   var cls = right === g.qs.length ? 'ok' : 'mid';
   var word = right === g.qs.length ? '全对！' : '';
   banner.innerHTML = '<div class="banner ' + cls + '">' + word + '本部分答对 ' + right + ' / ' + g.qs.length + '</div>';
-  window.scrollTo(0, 0);
 }
 
 function nextGroup() {
