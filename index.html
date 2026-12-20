@@ -116,15 +116,31 @@ function submitGroup() {
   g.qs.forEach(function (q, qi) { if (cur.ans[qi] === q.a) right++; });
   cur.graded = true;
   cur.unitRight += right;
-  // the clicked button had focus; losing it on rebuild makes Chrome jump to top
-  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  var y = window.scrollY;
-  renderGroup();
-  var banner = document.getElementById('banner');
+  // grade in place: no DOM rebuild, no scroll change at all
+  g.qs.forEach(function (q, qi) {
+    q.o.forEach(function (_, oi) {
+      var el = document.getElementById('o-' + qi + '-' + oi);
+      if (!el) return;
+      el.className = 'opt';
+      var mark = '';
+      if (oi === q.a) { el.classList.add('ok'); mark = '✓ '; }
+      else if (cur.ans[qi] === oi) { el.classList.add('bad'); mark = '✗ '; }
+      var inner = (mark ? '<span class="mark">' + mark + '</span>' : '') + esc(q.o[oi]);
+      if (oi === q.a && q.cn) inner += '<span class="cn">（' + esc(q.cn) + '）</span>';
+      el.innerHTML = inner;
+    });
+  });
+  var last = cur.g === DATA[cur.u].groups.length - 1;
   var cls = right === g.qs.length ? 'ok' : 'mid';
   var word = right === g.qs.length ? '全对！' : '';
-  banner.innerHTML = '<div class="banner ' + cls + '">' + word + '本部分答对 ' + right + ' / ' + g.qs.length + '</div>';
-  window.scrollTo(0, y);
+  var b = document.createElement('div');
+  b.className = 'banner ' + cls;
+  b.textContent = word + '本部分答对 ' + right + ' / ' + g.qs.length;
+  var btn = document.getElementById('btn');
+  btn.parentNode.insertBefore(b, btn);
+  btn.className = 'submit next';
+  btn.textContent = last ? '查看本单元成绩' : '下一部分 →';
+  btn.onclick = nextGroup;
 }
 
 function nextGroup() {
