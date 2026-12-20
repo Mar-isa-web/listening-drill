@@ -68,7 +68,7 @@ function renderGroup() {
   var u = DATA[cur.u], g = u.groups[cur.g];
   var t = '<div class="topbar"><span class="gtag">' + u.short + ' · ' + esc(g.t) + '</span>'
     + '<button class="quit" onclick="quitUnit()">退出</button></div>'
-    + '<div class="muted" style="margin-top:6px">第 ' + (cur.g + 1) + ' / ' + u.groups.length + ' 部分 · 选完后点底部「提交」</div>'
+    + '<div class="muted" style="margin-top:6px">第 ' + (cur.g + 1) + ' / ' + u.groups.length + ' 部分</div>'
     + '<div id="banner"></div>';
   g.qs.forEach(function (q, qi) {
     t += '<div class="qn">' + q.n + '.</div>';
@@ -84,13 +84,12 @@ function renderGroup() {
     });
   });
   if (!cur.graded) {
-    t += '<button class="submit" id="btn" onclick="submitGroup()">提交</button><div class="muted" id="hint" style="text-align:center;margin-top:6px"></div>';
+    t += '<button class="submit" id="btn" onclick="submitGroup()">提交</button>';
   } else {
     var last = cur.g === u.groups.length - 1;
     t += '<button class="submit next" onclick="nextGroup()">' + (last ? '查看本单元成绩' : '下一部分 →') + '</button>';
   }
   h(t);
-  if (!cur.graded) updateHint();
   window.scrollTo(0, 0);
 }
 
@@ -101,7 +100,6 @@ function pick(qi, oi) {
     var el = document.getElementById('o-' + qi + '-' + oi2);
     if (el) el.className = 'opt' + (oi2 === oi ? ' sel' : '');
   });
-  updateHint();
 }
 
 function answeredCount() {
@@ -111,16 +109,10 @@ function answeredCount() {
   return n;
 }
 
-function updateHint() {
-  var g = DATA[cur.u].groups[cur.g];
-  var left = g.qs.length - answeredCount();
-  var btn = document.getElementById('btn'), hint = document.getElementById('hint');
-  if (left === 0) { btn.disabled = false; hint.textContent = ''; }
-  else { btn.disabled = true; hint.textContent = '还有 ' + left + ' 题未作答'; }
-}
-
 function submitGroup() {
   var g = DATA[cur.u].groups[cur.g];
+  var left = g.qs.length - answeredCount();
+  if (left > 0 && !confirm('还有 ' + left + ' 题未作答，确定提交？')) return;
   var right = 0;
   g.qs.forEach(function (q, qi) { if (cur.ans[qi] === q.a) right++; });
   cur.graded = true;
