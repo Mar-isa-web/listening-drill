@@ -46,7 +46,7 @@ function h(html) { document.getElementById('app').innerHTML = html; }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
 function renderHome() {
-  var t = '<h1>英语听力刷题模拟器</h1><div class="muted">只刷选项 · 每段音频一组，组内一起提交</div>';
+  var t = '<h1>英语听力刷题模拟器</h1><div class="muted">只刷选项 · 每段音频一组，组内一起提交 · v2.3</div>';
   DATA.forEach(function (u, i) {
     var n = 0; u.groups.forEach(function (g) { n += g.qs.length; });
     t += '<button class="unit-btn" onclick="openUnit(' + i + ')"><b>' + u.short + '</b> · ' + esc(u.u)
