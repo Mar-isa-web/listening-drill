@@ -25,6 +25,7 @@
   .opt .mark { font-weight: 700; margin-right: 6px; }
   .opt .cn { color: #9fe0bd; }
   .opt.bad .cn { color: #ffb4ae; }
+  .opt.ro { cursor: default; }
   .submit { display: block; width: 100%; margin-top: 20px; padding: 14px; font-size: 20px; font-weight: 700; border: none; border-radius: 12px; cursor: pointer; background: #4c8dff; color: #fff; }
   .submit:disabled { background: #2a2f38; color: #6b7280; cursor: not-allowed; }
   .submit.next { background: #2ea86b; }
@@ -55,7 +56,7 @@ function renderHome() {
 }
 
 function openUnit(ui) {
-  cur = { u: ui, g: 0, ans: {}, graded: false, unitRight: 0 };
+  cur = { u: ui, g: 0, ans: {}, graded: false, unitRight: 0, wrong: [] };
   renderGroup();
 }
 
@@ -116,6 +117,9 @@ function submitGroup() {
   g.qs.forEach(function (q, qi) { if (cur.ans[qi] === q.a) right++; });
   cur.graded = true;
   cur.unitRight += right;
+  g.qs.forEach(function (q, qi) {
+    if (cur.ans[qi] !== q.a) cur.wrong.push({ gt: g.t, q: q, your: cur.ans[qi] });
+  });
   // grade in place: no DOM rebuild, no scroll change at all
   g.qs.forEach(function (q, qi) {
     q.o.forEach(function (_, oi) {
@@ -151,8 +155,25 @@ function renderSummary() {
   var n = 0; u.groups.forEach(function (g) { n += g.qs.length; });
   var t = '<h1>' + u.short + ' 刷完了</h1>'
     + '<div class="card"><div class="bigscore">' + cur.unitRight + ' / ' + n + '</div>'
-    + '<div class="muted" style="text-align:center">' + esc(u.u) + ' · 共 ' + u.groups.length + ' 个部分</div></div>'
-    + '<button class="submit next" style="margin-top:16px" onclick="openUnit(' + cur.u + ')">再刷一遍本单元</button>'
+    + '<div class="muted" style="text-align:center">' + esc(u.u) + ' · 共 ' + u.groups.length + ' 个部分</div></div>';
+  if (cur.wrong.length) {
+    t += '<div class="muted" style="margin-top:16px;font-weight:700">错题 · ' + cur.wrong.length + ' 题</div>';
+    cur.wrong.forEach(function (w) {
+      t += '<div class="qn">' + esc(w.gt) + ' · 第 ' + w.q.n + ' 题</div>';
+      w.q.o.forEach(function (opt, oi) {
+        var cls = 'opt ro', mark = '';
+        if (oi === w.q.a) { cls += ' ok'; mark = '<span class="mark">✓</span>'; }
+        else if (oi === w.your) { cls += ' bad'; mark = '<span class="mark">✗</span>'; }
+        t += '<div class="' + cls + '">' + mark + esc(opt);
+        if (oi === w.q.a && w.q.cn) t += '<span class="cn">（' + esc(w.q.cn) + '）</span>';
+        t += '</div>';
+      });
+      if (w.your === undefined) t += '<div class="muted" style="margin-top:4px">此题未作答</div>';
+    });
+  } else {
+    t += '<div class="muted" style="margin-top:16px;text-align:center">全部正确，没有错题 🎉</div>';
+  }
+  t += '<button class="submit next" style="margin-top:16px" onclick="openUnit(' + cur.u + ')">再刷一遍本单元</button>'
     + '<button class="submit" style="background:#2a2f38;color:#e8eaed" onclick="renderHome()">返回单元选择</button>';
   h(t);
 }
