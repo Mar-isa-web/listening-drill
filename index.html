@@ -52,13 +52,15 @@ function h(html) { document.getElementById('app').innerHTML = html; }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
 function renderHome() {
-  var t = '<h1>金融英语刷题模拟器</h1><div class="muted">听力只刷选项，组内一起提交 · 听力 / 阅读 / 术语 / 翻译对照 · v3.4</div>';
+  var t = '<h1>金融英语刷题模拟器</h1><div class="muted">听力只刷选项，组内一起提交 · 听力 / 阅读 / 术语 / 翻译对照 · v3.5</div>';
   var lastSec = '';
   DATA.forEach(function (u, i) {
     if (u.sec !== lastSec) { t += '<div class="sechead">' + u.sec + '</div>'; lastSec = u.sec; }
-    var n = 0; u.groups.forEach(function (g) { n += g.qs.length; });
+    var n = 0, unit = '题';
+    u.groups.forEach(function (g) { n += (g.qs || g.paras || []).length; });
+    if (u.sec === '翻译') unit = '段';
     t += '<button class="unit-btn" onclick="openUnit(' + i + ')"><b>' + u.short + '</b> · ' + esc(u.u)
-      + '<div class="muted">' + n + ' 题 · ' + u.groups.length + ' 个部分</div></button>';
+      + '<div class="muted">' + n + ' ' + unit + ' · ' + u.groups.length + ' 个部分</div></button>';
   });
   h(t);
 }
@@ -185,7 +187,7 @@ function nextGroup() {
 
 function renderSummary() {
   var u = DATA[cur.u];
-  var n = 0; u.groups.forEach(function (g) { n += g.qs.length; });
+  var n = 0; u.groups.forEach(function (g) { n += (g.qs || g.paras || []).length; });
   var t = '<h1>' + u.short + ' 刷完了</h1>'
     + '<div class="card"><div class="bigscore">' + cur.unitRight + ' / ' + n + '</div>'
     + '<div class="muted" style="text-align:center">' + esc(u.u) + ' · 共 ' + u.groups.length + ' 个部分</div></div>';
