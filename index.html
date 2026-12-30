@@ -27,7 +27,7 @@
   .opt.bad .cn { color: #ffb4ae; }
   .opt.ro { cursor: default; }
   .sechead { margin: 20px 0 2px; font-size: 15px; font-weight: 700; color: #8fb3ff; }
-  .stem { margin: -2px 0 8px; font-size: 16px; color: #d6dae0; }
+  .stem { margin: -2px 0 8px; font-size: 20px; color: #d6dae0; line-height: 1.45; }
   .submit { display: block; width: 100%; margin-top: 20px; padding: 14px; font-size: 20px; font-weight: 700; border: none; border-radius: 12px; cursor: pointer; background: #4c8dff; color: #fff; }
   .submit:disabled { background: #2a2f38; color: #6b7280; cursor: not-allowed; }
   .submit.next { background: #2ea86b; }
@@ -52,7 +52,7 @@ function h(html) { document.getElementById('app').innerHTML = html; }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 
 function renderHome() {
-  var t = '<h1>金融英语刷题模拟器</h1><div class="muted">听力只刷选项，组内一起提交 · 听力 / 阅读（4 单元 + 合并连刷）/ 术语（8 入口）/ 翻译对照 · v4.0</div>';
+  var t = '<h1>金融英语刷题模拟器</h1><div class="muted">听力只刷选项，组内一起提交 · 听力 / 阅读（4 单元 + 合并连刷）/ 术语（8 入口）/ 翻译对照 · v4.1</div>';
   var lastSec = '';
   DATA.forEach(function (u, i) {
     if (u.sec !== lastSec) { t += '<div class="sechead">' + u.sec + '</div>'; lastSec = u.sec; }
